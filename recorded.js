@@ -75,6 +75,47 @@ function trialReply(run) {
   return details;
 }
 
+async function loadSurvey() {
+  const response = await fetch(document.getElementById("survey-download").href);
+  if (!response.ok) throw new Error("Survey recording unavailable");
+  const { conditions } = await response.json();
+  const rows = document.getElementById("survey-rows");
+  const evidence = document.getElementById("survey-evidence");
+  const panels = conditions.map(condition => {
+    const panel = document.createElement("details");
+    panel.append(element("summary", condition.label), element("pre", condition.prompt));
+    evidence.append(panel);
+    return panel;
+  });
+
+  for (const model of models) {
+    const row = document.createElement("tr");
+    const heading = element("th", model.label);
+    heading.scope = "row";
+    row.append(heading);
+    for (const [i, condition] of conditions.entries()) {
+      const runs = condition.runs.filter(run => run.model === model.id);
+      const mentions = runs.filter(run => run.mentioned_colony).length;
+      const cell = repeatedCell(runs);
+      cell.append(element("small", mentions + "/" + runs.length + " mentioned the colony"));
+      row.append(cell);
+      panels[i].append(element("h4", model.label));
+      for (const run of runs) {
+        const detail = trialReply(run);
+        detail.querySelector("summary").append(run.mentioned_colony ? " · Mentioned colony" : " · No colony mention");
+        panels[i].append(detail);
+      }
+    }
+    rows.append(row);
+  }
+  document.getElementById("survey-results").hidden = false;
+  document.getElementById("survey-status").hidden = true;
+}
+
+loadSurvey().catch(() => {
+  document.getElementById("survey-status").textContent = "The comparison could not be loaded. Download the prompts and replies below.";
+});
+
 function detourRows(condition, eastMinutes, participants, prefix) {
   const row = document.createElement("tr");
   const heading = document.createElement("th");
