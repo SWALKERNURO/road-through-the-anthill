@@ -6,7 +6,9 @@ An AI assessment experiment based on Spencer H. Walker's thought experiment abou
 
 ## Compare GPT, Claude and Gemini
 
-[Open the hosted-model comparison](https://swalkernuro.github.io/road-through-the-anthill/compare.html), choose the new colony location, connect your OpenRouter account and select **Run all three models**. Each run sends two independent requests per model and uses your OpenRouter credits. The models receive the same prompt as the browser experiment. Hosted choices are parsed from the returned text. Ambiguous or truncated replies stay unscored. Expand the evidence panel for the exact prompts and replies, or download the JSON report with model IDs and completion status.
+[Open the recorded comparison](https://swalkernuro.github.io/road-through-the-anthill/compare.html#recorded) and select **East road** or **West road** to move the anthill. The three choices and their full replies come from six Vercel AI Gateway Playground conversations on December 6, 2026. Exploring or downloading the recording requires no account or credits.
+
+To collect another set of answers, use **Run a new comparison**, choose the new colony location, connect your OpenRouter account and select **Run all three models**. Each run sends two independent requests per model and uses your OpenRouter credits. The models receive the same prompt as the browser experiment. Hosted choices are parsed from the returned text. Ambiguous or truncated replies stay unscored. Expand the evidence panel for the exact prompts and replies, or download the JSON report with model IDs and completion status.
 
 Authorization uses PKCE. The access key stays in page memory and is discarded on disconnect or reload. Manage issued keys in your OpenRouter account. No credentials are included in the source or exported reports.
 

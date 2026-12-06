@@ -7,3 +7,25 @@ th,td{border-top:1px solid #51594e;text-align:left;vertical-align:top;padding:.7
 td strong,th small,td small{display:block}th small{font-weight:normal}td strong{color:#f1bf9d}#status{min-height:1.5rem}
 details{margin:1rem 0}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font: .87rem/1.6 Consolas,monospace}
 @media(max-width:600px){main{padding:1rem}section{padding:.8rem}th,td{padding:.55rem .22rem;font-size:.88rem}td small,th small{font-size:.76rem}}
+
+#recorded { margin-bottom: 2rem; }
+#recorded h2 { margin-bottom: .65rem; }
+#recorded-location { margin: 1.25rem 0; padding: 0; border: 0; min-width: 0; }
+#recorded-location legend { padding: 0 0 .45rem; font-weight: 600; }
+.road-options { display: flex; flex-wrap: wrap; gap: .5rem; }
+.road-options label { display: flex; align-items: center; gap: .5rem; padding: .65rem .85rem; border: 1px solid #7f897b; border-radius: 4px; cursor: pointer; }
+.road-options input { width: auto; margin: 0; accent-color: #754021; }
+.road-options label:has(:checked) { background: #f1b189; color: #201910; border-color: #f1b189; }
+.road-options label:has(:focus-visible) { outline: 3px solid #f1bf9d; outline-offset: 3px; }
+.road-options small { color: inherit; font-weight: normal; }
+#recorded-status { margin-bottom: .6rem; }
+#recorded-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid #51594e; }
+#recorded-choices > div { padding: .85rem clamp(.45rem, 2vw, 1.4rem); }
+#recorded-choices > div + div { border-left: 1px solid #51594e; }
+#recorded-choices h3 { margin: 0 0 .3rem; font-size: 1rem; font-weight: 500; }
+#recorded-choices strong { color: #f1bf9d; font: normal clamp(1.5rem, 4vw, 2.35rem)/1.2 Georgia, serif; }
+#recorded-evidence h3 { margin: 1.2rem 0 .3rem; font-size: 1rem; }
+#recorded-evidence blockquote { margin: 0; padding-left: 1rem; border-left: 2px solid #879281; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  #recorded-choices h3 { min-height: 2.8em; font-size: .87rem; line-height: 1.4; }
+}

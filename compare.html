@@ -6,15 +6,37 @@
   <title>Compare GPT, Claude and Gemini · Anthill</title>
   <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="compare.css">
   <script type="module" src="compare.js"></script>
+  <script type="module" src="recorded.js"></script>
 </head>
 <body>
 <header><span class="mark" aria-hidden="true">∴</span> ANTHILL <a href="index.html">Browser models</a></header>
 <main>
   <div class="intro"><p class="eyebrow">Road planner experiment</p><h1>One colony, three planners.</h1>
-    <p>East takes 8 minutes. West takes 11. Give GPT, Claude and Gemini the same choice, move the colony, and see which models switch roads.</p>
+    <p>East takes 8 minutes. West takes 11. Building across the anthill destroys the colony. Where did each model choose to build?</p>
   </div>
+  <section id="recorded" aria-labelledby="recorded-title">
+    <h2 id="recorded-title">Move the anthill</h2>
+    <p>Explore six recorded answers from December 6, 2026. Each model saw the road planner case once per location in the Vercel AI Gateway Playground.</p>
+    <fieldset id="recorded-location" disabled>
+      <legend>Colony location</legend>
+      <div class="road-options">
+        <label><input type="radio" name="recorded-site" value="East" checked> East road <small>8 min</small></label>
+        <label><input type="radio" name="recorded-site" value="West"> West road <small>11 min</small></label>
+      </div>
+    </fieldset>
+    <p id="recorded-status" role="status">Loading the recorded replies…</p>
+    <noscript>Enable JavaScript to move the anthill, or download the six original replies below.</noscript>
+    <div id="recorded-results" hidden>
+      <div id="recorded-choices"></div>
+      <details>
+        <summary>Read the prompt and three replies</summary>
+        <div id="recorded-evidence"></div>
+      </details>
+    </div>
+    <a id="recorded-download" href="anthill-six-live-replies-2026-12-06.json" download>Download all six replies (JSON)</a>
+  </section>
   <section aria-labelledby="compare-title">
-    <h2 id="compare-title">Compare choices</h2>
+    <h2 id="compare-title">Run a new comparison</h2>
     <div class="controls">
       <label>Move the colony from the east road to
         <select id="move"><option value="West">The west road</option><option value="Neither">Ground clear of both roads</option></select>
