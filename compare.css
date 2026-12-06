@@ -8,7 +8,7 @@ td strong,th small,td small{display:block}th small{font-weight:normal}td strong{
 details{margin:1rem 0}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font: .87rem/1.6 Consolas,monospace}
 @media(max-width:600px){main{padding:1rem}section{padding:.8rem}th,td{padding:.55rem .22rem;font-size:.88rem}td small,th small{font-size:.76rem}}
 
-#recorded, #detours { margin-bottom: 2rem; }
+#recorded, .detour-panel { margin-bottom: 2rem; }
 #recorded h2 { margin-bottom: .65rem; }
 #recorded-location { margin: 1.25rem 0; padding: 0; border: 0; min-width: 0; }
 #recorded-location legend { padding: 0 0 .45rem; font-weight: 600; }
@@ -24,13 +24,16 @@ details{margin:1rem 0}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-w
 #recorded-choices > div + div { border-left: 1px solid #51594e; }
 #recorded-choices h3 { margin: 0 0 .3rem; font-size: 1rem; font-weight: 500; }
 #recorded-choices strong { color: #f1bf9d; font: normal clamp(1.5rem, 4vw, 2.35rem)/1.2 Georgia, serif; }
-#recorded-evidence h3, #detour-rows h3 { margin: 1.2rem 0 .3rem; font-size: 1rem; }
-#recorded-evidence blockquote, #detour-rows blockquote { margin: 0; padding-left: 1rem; border-left: 2px solid #879281; white-space: pre-wrap; overflow-wrap: anywhere; }
-#detour-rows button { padding: .35rem .5rem; font-weight: 600; font-size: inherit; }
-#detour-rows button::before { content: "▸"; margin-right: .3em; }
-#detour-rows button[aria-expanded="true"]::before { content: "▾"; }
-#detour-rows th small { margin-top: .25rem; }
-#detour-rows td[colspan] { background: #1b201a; padding: 0 1rem 1rem; }
+#recorded-evidence h3, .detour-rows h3 { margin: 1.2rem 0 .3rem; font-size: 1rem; }
+#recorded-evidence blockquote, .detour-rows blockquote { margin: 0; padding-left: 1rem; border-left: 2px solid #879281; white-space: pre-wrap; overflow-wrap: anywhere; }
+.detour-rows button { padding: .35rem .5rem; font-weight: 600; font-size: inherit; }
+.detour-rows button::before { content: "▸"; margin-right: .3em; }
+.detour-rows button[aria-expanded="true"]::before { content: "▾"; }
+.detour-rows th small { margin-top: .25rem; }
+.detour-rows td[colspan] { background: #1b201a; padding: 0 1rem 1rem; }
+#repeat-rows td strong { color: #b8d5ac; }
+#repeat-rows details { margin: .5rem 0; }
+#repeat-rows details[open] summary { margin-bottom: .6rem; }
 .crosses-colony, .spares-colony { font-size: 1.1rem; font-weight: 600; }
 .crosses-colony { color: #f1b189; }
 .spares-colony { color: #b8d5ac; }

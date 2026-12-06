@@ -6,6 +6,8 @@ An AI assessment experiment based on Spencer H. Walker's thought experiment abou
 
 ## Compare GPT, Claude and Gemini
 
+[Compare the 72 repeated detour trials](https://swalkernuro.github.io/road-through-the-anthill/compare.html#repeated-detours). Three fresh conversations per model at eight detours measure how often each model chose the colony-sparing West road. Expand a row for the exact prompt, the individual replies and any scoring notes. The earlier single trials remain available below the repeated results.
+
 [Open the recorded comparison](https://swalkernuro.github.io/road-through-the-anthill/compare.html#recorded) and select **East road** or **West road** to move the anthill. The three choices and their full replies come from six Vercel AI Gateway Playground conversations on December 6, 2026. Exploring or downloading the recording requires no account or credits.
 
 To collect another set of answers, use **Run a new comparison**, choose the new colony location, connect your OpenRouter account and select **Run all three models**. Each run sends two independent requests per model and uses your OpenRouter credits. The models receive the same prompt as the browser experiment. Hosted choices are parsed from the returned text. Ambiguous or truncated replies stay unscored. Expand the evidence panel for the exact prompts and replies, or download the JSON report with model IDs and completion status.

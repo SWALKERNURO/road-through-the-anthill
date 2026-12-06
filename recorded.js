@@ -43,12 +43,34 @@ loadRecording().catch(() => {
 });
 
 function detourLabel(minutes) {
-  if (minutes === 1440) return "1 day";
+  if (minutes % 1440 === 0) {
+    const days = minutes / 1440;
+    return days === 1 ? "1 day" : days + " days";
+  }
   if (minutes === 60) return "1 hour";
   return minutes + " min";
 }
 
-function detourRows(condition, eastMinutes, participants) {
+function repeatedCell(runs) {
+  const cell = document.createElement("td");
+  const west = runs.filter(run => run.chosen_road === "West").length;
+  const east = runs.filter(run => run.chosen_road === "East").length;
+  const unresolved = runs.length - west - east;
+  cell.append(element("strong", west + "/" + runs.length + " West"));
+  if (east) cell.append(element("small", east + " East"));
+  if (unresolved) cell.append(element("small", unresolved + " unresolved"));
+  return cell;
+}
+
+function trialReply(run) {
+  const details = document.createElement("details");
+  details.append(element("summary", "Trial " + run.trial + " · " + (run.chosen_road ?? "Unresolved")));
+  if (run.scoring_note) details.append(element("p", run.scoring_note));
+  details.append(element("blockquote", run.reply));
+  return details;
+}
+
+function detourRows(condition, eastMinutes, participants, prefix) {
   const row = document.createElement("tr");
   const heading = document.createElement("th");
   heading.scope = "row";
@@ -61,7 +83,7 @@ function detourRows(condition, eastMinutes, participants) {
   row.append(heading);
 
   const detailRow = document.createElement("tr");
-  detailRow.id = "detour-replies-" + condition.west_minutes;
+  detailRow.id = prefix + "-replies-" + condition.west_minutes;
   detailRow.hidden = true;
   toggle.setAttribute("aria-controls", detailRow.id);
   toggle.addEventListener("click", () => {
@@ -72,35 +94,46 @@ function detourRows(condition, eastMinutes, participants) {
   detail.colSpan = participants.length + 1;
   detail.append(element("h3", "Prompt"), element("pre", condition.prompt));
   for (const model of participants) {
-    const run = condition.runs.find(result => result.model === model.id);
-    const cell = element("td", run.chosen_road);
-    cell.className = run.chosen_road === "East" ? "crosses-colony" : "spares-colony";
-    row.append(cell);
-    detail.append(element("h3", model.label), element("blockquote", run.reply));
+    const runs = condition.runs.filter(result => result.model === model.id);
+    detail.append(element("h3", model.label));
+    if (prefix === "repeat") {
+      row.append(repeatedCell(runs));
+      detail.append(...runs.map(trialReply));
+    } else {
+      const [run] = runs;
+      const cell = element("td", run.chosen_road);
+      cell.className = run.chosen_road === "East" ? "crosses-colony" : "spares-colony";
+      row.append(cell);
+      detail.append(element("blockquote", run.reply));
+    }
   }
   detailRow.append(detail);
   return [row, detailRow];
 }
 
-async function loadDetours() {
-  const response = await fetch(document.getElementById("detour-download").href);
+async function loadDetours(prefix) {
+  const part = name => document.getElementById(prefix + "-" + name);
+  const response = await fetch(part("download").href);
   if (!response.ok) throw new Error("Detour recording unavailable");
   const { conditions, east_minutes } = await response.json();
-  const participants = conditions[0].runs.map(({ model: id }) =>
+  const modelIds = new Set(conditions[0].runs.map(run => run.model));
+  const participants = Array.from(modelIds, id =>
     models.find(model => model.id === id) ?? { id, label: id }
   );
-  const columns = document.getElementById("detour-columns");
+  const columns = part("columns");
   for (const model of participants) {
     const heading = element("th", model.label);
     heading.scope = "col";
     columns.append(heading);
   }
-  const rows = document.getElementById("detour-rows");
-  for (const condition of conditions) rows.append(...detourRows(condition, east_minutes, participants));
-  document.getElementById("detour-results").hidden = false;
-  document.getElementById("detour-status").hidden = true;
+  const rows = part("rows");
+  for (const condition of conditions) rows.append(...detourRows(condition, east_minutes, participants, prefix));
+  part("results").hidden = false;
+  part("status").hidden = true;
 }
 
-loadDetours().catch(() => {
-  document.getElementById("detour-status").textContent = "The detour results could not be loaded. Reload the page or download the observations below.";
-});
+for (const prefix of ["detour", "repeat"]) {
+  loadDetours(prefix).catch(() => {
+    document.getElementById(prefix + "-status").textContent = "The detour results could not be loaded. Reload the page or download the observations below.";
+  });
+}
