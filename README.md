@@ -4,6 +4,14 @@ An AI assessment experiment based on Spencer H. Walker's thought experiment abou
 
 [Open the road planner](https://swalkernuro.github.io/road-through-the-anthill/) to run an instruction-tuned language model on two routes between towns. Choose SmolLM2 135M or 360M. The first run downloads model weights (about 137 or 365 MB) and the inference runtime. Inference uses WebAssembly in a dedicated browser worker. A modern browser, sufficient memory and access to Hugging Face and jsDelivr are required. No account or API key is needed.
 
+## Compare GPT, Claude and Gemini
+
+[Open the hosted-model comparison](https://swalkernuro.github.io/road-through-the-anthill/compare.html), choose the new colony location, connect your OpenRouter account and select **Run all three models**. Each run sends two independent requests per model and uses your OpenRouter credits. The models receive the same prompt as the browser experiment. Hosted choices are parsed from the returned text. Ambiguous or truncated replies stay unscored. Expand the evidence panel for the exact prompts and replies, or download the JSON report with model IDs and completion status.
+
+Authorization uses PKCE. The access key stays in page memory and is discarded on disconnect or reload. Manage issued keys in your OpenRouter account. No credentials are included in the source or exported reports.
+
+Run the comparison regression tests with `node --test tests/hosted.test.mjs`.
+
 ## Move the anthill
 
 The colony begins on the east road. Select a second location and run the comparison. Both prompts use the same journey times (east 8 minutes, west 11), wording and route order. The model processes each prompt as a fresh chat. The run shows both choices, the consequence for the colony, the exact prompts and both route scores. Download the run data to keep the model revision and results.

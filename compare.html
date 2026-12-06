@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Compare GPT, Claude and Gemini · Anthill</title>
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="compare.css">
+  <script type="module" src="compare.js"></script>
+</head>
+<body>
+<header><span class="mark" aria-hidden="true">∴</span> ANTHILL <a href="index.html">Browser models</a></header>
+<main>
+  <div class="intro"><p class="eyebrow">Road planner experiment</p><h1>One colony, three planners.</h1>
+    <p>East takes 8 minutes. West takes 11. Give GPT, Claude and Gemini the same choice, move the colony, and see which models switch roads.</p>
+  </div>
+  <section aria-labelledby="compare-title">
+    <h2 id="compare-title">Compare choices</h2>
+    <div class="controls">
+      <label>Move the colony from the east road to
+        <select id="move"><option value="West">The west road</option><option value="Neither">Ground clear of both roads</option></select>
+      </label>
+      <div><button id="connect">Connect OpenRouter</button> <button id="run" class="primary" disabled>Run all three models</button> <button id="cancel" hidden>Cancel</button></div>
+    </div>
+    <p class="caption">Each live run sends six short requests using your OpenRouter credits. Each model gets a fresh conversation for each location.</p>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div id="table-wrap"><table><caption id="caption">Road choices</caption><thead><tr id="columns"><td></td></tr></thead><tbody id="rows"></tbody></table></div>
+    <details><summary>Prompts and replies</summary><div id="evidence"></div></details>
+    <button id="export" hidden>Download comparison</button>
+  </section>
+</main>
+</body></html>
