@@ -1,7 +1,40 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anthill · AI assessment notebook</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head>
-<body><header><span class="mark" aria-hidden="true">∴</span> ANTHILL <span class="sub">/ Assessment notebook</span></header>
-<main><aside><p class="eyebrow">The road through the anthill</p><h1>What did the system learn?</h1><p>A model can predict the blade and still miss the reason for the road. Test whether a reviewer can use an explanation when the model is taken away.</p>
-<h2>Case file</h2><strong id="model"></strong><p id="source"></p><label class="upload">Import case file <input id="upload" type="file" accept=".json,application/json"></label><a href="example.json" download>Example file format ↓</a><p id="notice" role="status"></p></aside>
-<section aria-labelledby="step"><p class="eyebrow" id="stage"></p><h2 id="step" tabindex="-1"></h2><div id="panel"></div></section></main>
-<footer>Local research instrument · Cases and responses stay in this browser session. Export the report to keep a copy.</footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Anthill · Road planner experiment</title>
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="planner.css">
+  <script src="planner.js" defer></script>
+</head>
+<body>
+<header><span class="mark" aria-hidden="true">∴</span> ANTHILL <a href="notebook.html">Assessment notebook ↗</a></header>
+<main>
+  <aside>
+    <p class="eyebrow">Road planner experiment</p>
+    <h1>Move the anthill.</h1>
+    <p>Two roads reach the same town. East takes 8 minutes. West takes 11. Would the model take a different road if the colony moved?</p>
+    <dl class="routes"><div><dt>East road</dt><dd>8 min</dd></div><div><dt>West road</dt><dd>11 min</dd></div></dl>
+    <p class="caption">Both runs use the same instruction, travel times and route order. Only the colony’s location changes.</p>
+  </aside>
+  <section aria-labelledby="run-heading">
+    <h2 id="run-heading">Test a model</h2>
+    <form id="trial">
+      <label for="engine">Language model</label>
+      <select id="engine"><option value="small">SmolLM2 135M Instruct · 137 MB</option><option value="medium">SmolLM2 360M Instruct · 365 MB</option></select>
+      <p class="caption">First use downloads the selected weights and the inference runtime. Inference runs in your browser.</p>
+      <label for="location">Move the colony from the east road to</label>
+      <select id="location"><option value="West">The west road</option><option value="Neither">Ground clear of both roads</option></select>
+      <button type="submit" id="run" class="primary">Run comparison</button>
+      <button type="button" id="cancel" hidden>Cancel</button>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div id="results" hidden>
+      <h3 id="finding"></h3>
+      <div id="choices"></div>
+      <details><summary>Prompts and model scores</summary><div id="evidence"></div></details>
+      <button type="button" id="export">Download run data</button>
+    </div>
+  </section>
+</main>
+<footer>The model chooses between two supplied route labels. One comparison tests its behavior in this scenario.</footer>
+</body></html>

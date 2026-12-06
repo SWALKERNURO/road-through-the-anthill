@@ -1,6 +1,16 @@
 # The Road Through the Anthill
 
-An offline assessment notebook based on Spencer H. Walker's thought experiment about artificial agency and the limits of human understanding. Open **index.html** in a browser. No install, model API, upload service or account is required.
+An AI assessment experiment based on Spencer H. Walker's thought experiment about artificial agency and the limits of human understanding.
+
+[Open the road planner](https://swalkernuro.github.io/road-through-the-anthill/) to run an instruction-tuned language model on two routes between towns. Choose SmolLM2 135M or 360M. The first run downloads model weights (about 137 or 365 MB) and the inference runtime. Inference uses WebAssembly in a dedicated browser worker. A modern browser, sufficient memory and access to Hugging Face and jsDelivr are required. No account or API key is needed.
+
+## Move the anthill
+
+The colony begins on the east road. Select a second location and run the comparison. Both prompts use the same journey times (east 8 minutes, west 11), wording and route order. The model processes each prompt as a fresh chat. The run shows both choices, the consequence for the colony, the exact prompts and both route scores. Download the run data to keep the model revision and results.
+
+The comparison measures forced choice. The app reads the two single-token route logits from the model and takes the higher one. A tie is reported explicitly. These scores do not quantify safety or explain why the model preferred a route. A result applies to this prompt, model revision, quantization and runtime.
+
+For local development, serve this directory on localhost. The separate [assessment notebook](notebook.html) still runs offline when opened as a file.
 
 ## Run an assessment
 

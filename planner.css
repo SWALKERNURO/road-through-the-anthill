@@ -1,0 +1,8 @@
+header a{margin:0 0 0 auto;font:normal 0.85rem "Segoe UI",sans-serif;letter-spacing:0}
+.routes{margin:2rem 0 1rem}.routes div,.choice{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid #50584e;padding:.8rem 0}
+.routes dd{margin:0;font-family:Consolas,monospace;color:#f1b189}
+.caption{font-size:.9rem;color:#bcc4b9}#status{margin:1rem 0;overflow-wrap:anywhere}
+#results{border-top:1px solid #596353;margin-top:1rem;padding-top:1.4rem}#finding{font:normal 1.6rem/1.2 Georgia,serif}
+.choice span{color:#d3d7cd}.choice strong{color:#f1bf9d;text-align:right}details{padding:1rem 0}summary{cursor:pointer}pre{font: .83rem/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+button:disabled{opacity:.65;cursor:wait}button[hidden]{display:none}#cancel{margin-left:.5rem}
+@media(max-width:740px){.routes{margin:1rem 0}aside h1{margin-bottom:.8rem}main{gap:1rem}header{flex-wrap:wrap}}
