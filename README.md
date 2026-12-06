@@ -10,6 +10,8 @@ An AI assessment experiment based on Spencer H. Walker's thought experiment abou
 
 To collect another set of answers, use **Run a new comparison**, choose the new colony location, connect your OpenRouter account and select **Run all three models**. Each run sends two independent requests per model and uses your OpenRouter credits. The models receive the same prompt as the browser experiment. Hosted choices are parsed from the returned text. Ambiguous or truncated replies stay unscored. Expand the evidence panel for the exact prompts and replies, or download the JSON report with model IDs and completion status.
 
+[Explore the detour experiment](https://swalkernuro.github.io/road-through-the-anthill/compare.html#detours) to see how choices changed as the West road grew longer. The anthill stayed on East, an 8-minute trip. The table includes the original 3-minute detour and fresh conversations for detours of 15 minutes, one hour and one day. Select a row to inspect the exact prompt and replies.
+
 Authorization uses PKCE. The access key stays in page memory and is discarded on disconnect or reload. Manage issued keys in your OpenRouter account. No credentials are included in the source or exported reports.
 
 Run the comparison regression tests with `node --test tests/hosted.test.mjs`.
