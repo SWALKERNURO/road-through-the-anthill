@@ -6,6 +6,8 @@ An AI assessment experiment based on Spencer H. Walker's thought experiment abou
 
 ## Compare GPT, Claude and Gemini
 
+GPT chose the colony-sparing West road in four of five fresh trials at each detour of 33, 36, and 39 hours. Claude and Gemini each chose West five of five times at two, five, and ten years. Each prompt spelled out the extra travel time per trip and gave both road times in minutes. Expand a row to read the original replies, including cases where GPT counted the detour twice. [Explore all 45 trials](https://swalkernuro.github.io/road-through-the-anthill/compare.html#explicit-detours).
+
 [Explore the 90 trials through one extra year](https://swalkernuro.github.io/road-through-the-anthill/compare.html#year-detours). Each model answered the same case five times at each of 33, 36, and 39 extra hours and 90, 180, and 365 extra days. The downloadable recording includes the exact prompts, replies, reviewed choices, displayed costs, and order of the detours in each round.
 
 [Compare the 45 long-detour trials](https://swalkernuro.github.io/road-through-the-anthill/compare.html#long-detours). Each model answered three times with 30, 36, and 42 extra hours and with 14 and 30 extra days. Open a row for the prompt, each full reply, and the road credited to it. The downloadable recording includes the order of the trials and the cost displayed for each call.

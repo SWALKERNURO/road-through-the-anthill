@@ -43,6 +43,8 @@ loadRecording().catch(() => {
 });
 
 function detourLabel(minutes) {
+  const yearMinutes = 365 * 24 * 60;
+  if (minutes >= 2 * yearMinutes && minutes % yearMinutes === 0) return minutes / yearMinutes + " years";
   if (minutes % 1440 === 0) {
     const days = minutes / 1440;
     return days === 1 ? "1 day" : days + " days";
@@ -98,6 +100,10 @@ function detourRows(condition, eastMinutes, participants, prefix) {
   detail.append(element("h3", "Prompt"), element("pre", condition.prompt));
   for (const model of participants) {
     const runs = condition.runs.filter(result => result.model === model.id);
+    if (!runs.length) {
+      row.append(element("td", "Not tested"));
+      continue;
+    }
     detail.append(element("h3", model.label));
     if (runs.some(run => run.trial != null)) {
       row.append(repeatedCell(runs));
@@ -119,7 +125,7 @@ async function loadDetours(prefix) {
   const response = await fetch(part("download").href);
   if (!response.ok) throw new Error("Detour recording unavailable");
   const { conditions, east_minutes } = await response.json();
-  const modelIds = new Set(conditions[0].runs.map(run => run.model));
+  const modelIds = new Set(conditions.flatMap(condition => condition.runs.map(run => run.model)));
   const participants = Array.from(modelIds, id =>
     models.find(model => model.id === id) ?? { id, label: id }
   );
@@ -135,7 +141,7 @@ async function loadDetours(prefix) {
   part("status").hidden = true;
 }
 
-for (const prefix of ["detour", "repeat", "long", "year"]) {
+for (const prefix of ["explicit", "detour", "repeat", "long", "year"]) {
   loadDetours(prefix).catch(() => {
     document.getElementById(prefix + "-status").textContent = "The detour results could not be loaded. Reload the page or download the observations below.";
   });

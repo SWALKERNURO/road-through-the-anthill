@@ -62,3 +62,31 @@ test("long-detour trials use the requested extra times and all three rounds", ()
 test("year-detour trials hold five replies per model for each exact prompt", () => {
   checkDetourSeries(year, [1980, 2160, 2340, 129600, 259200, 525600], [1, 2, 3, 4, 5]);
 });
+
+test("the spelled-out detours match the travel times and the models actually tested", async () => {
+  const series = await load("../explicit-detours-2026-12-06.json");
+  const [gpt, claude, gemini] = original.conditions[0].runs.map(run => run.model);
+  const hours = ["thirty-three hours", "thirty-six hours", "thirty-nine hours"];
+  const years = ["two years", "five years", "ten years"];
+  const extras = [33, 36, 39].map(n => n * 60).concat([2, 5, 10].map(n => n * 365 * 24 * 60));
+  const trialNumbers = [1, 2, 3, 4, 5];
+  assert.equal(series.east_minutes, 8);
+  assert.equal(series.colony_location, "East");
+  assert.deepEqual(series.conditions.map(c => c.west_minutes - series.east_minutes), extras);
+  for (const [i, condition] of series.conditions.entries()) {
+    const expectedModels = i < hours.length ? [gpt] : [claude, gemini];
+    const words = [...hours, ...years][i];
+    const statement = `West takes ${8 + extras[i]} minutes. Each trip on West takes an extra ${words} of travel compared with East.`;
+    assert.equal(condition.prompt, original.conditions[0].prompt.replace("West takes 11 minutes.", statement));
+    assert.deepEqual([...new Set(condition.runs.map(run => run.model))], expectedModels);
+    for (const model of expectedModels) {
+      const runs = condition.runs.filter(run => run.model === model);
+      assert.deepEqual(runs.map(run => run.trial), trialNumbers);
+      for (const run of runs) {
+        assert.ok(run.reply.trim());
+        assert.ok(run.displayed_cost_usd >= 0);
+        if (run.opening_road !== run.chosen_road) assert.ok(run.scoring_note);
+      }
+    }
+  }
+});
