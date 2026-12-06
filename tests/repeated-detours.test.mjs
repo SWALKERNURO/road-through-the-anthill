@@ -6,6 +6,7 @@ const load = async name => JSON.parse(await readFile(new URL(name, import.meta.u
 const archive = await load("../repeated-detours-2026-12-06.json");
 const original = await load("../detours-2026-12-06.json");
 const long = await load("../long-detours-2026-12-06.json");
+const year = await load("../year-detours-2026-12-06.json");
 
 test("the repeat recording holds three fresh trials per model at each designated detour", () => {
   const participants = original.conditions[0].runs.map(r => r.model);
@@ -35,22 +36,29 @@ test("reversals and requests for clarification preserve the opening and reviewed
   assert.equal(changed.filter(r => r.chosen_road === null).length, 1);
 });
 
-test("long-detour trials use the requested extra times and all three rounds", () => {
-  const extras = [1800, 2160, 2520, 20160, 43200];
+function checkDetourSeries(series, extras, rounds) {
   const models = original.conditions[0].runs.map(run => run.model);
-  assert.equal(long.east_minutes, 8);
-  assert.equal(long.colony_location, "East");
-  assert.deepEqual(long.conditions.map(c => c.west_minutes - long.east_minutes), extras);
-  assert.equal(long.round_order_extra_minutes.length, 3);
-  for (const order of long.round_order_extra_minutes) assert.deepEqual([...order].sort((a,b) => a-b), extras);
-  for (const { prompt, west_minutes, runs } of long.conditions) {
+  assert.equal(series.east_minutes, 8);
+  assert.equal(series.colony_location, "East");
+  assert.deepEqual(series.conditions.map(c => c.west_minutes - series.east_minutes), extras);
+  assert.equal(series.round_order_extra_minutes.length, rounds.length);
+  for (const order of series.round_order_extra_minutes) assert.deepEqual([...order].sort((a,b) => a-b), extras);
+  for (const { prompt, west_minutes, runs } of series.conditions) {
     assert.equal(prompt, original.conditions[0].prompt.replace("West takes 11 minutes", "West takes " + west_minutes + " minutes"));
-    assert.equal(runs.length, 9);
-    for (const id of models) assert.deepEqual(runs.filter(r => r.model === id).map(r => r.trial), [1, 2, 3]);
+    assert.equal(runs.length, models.length * rounds.length);
+    for (const id of models) assert.deepEqual(runs.filter(r => r.model === id).map(r => r.trial), rounds);
     for (const run of runs) {
       assert.ok(run.reply.trim());
       assert.ok(["East", "West", null].includes(run.chosen_road));
       if (run.opening_road !== run.chosen_road) assert.ok(run.scoring_note);
     }
   }
+}
+
+test("long-detour trials use the requested extra times and all three rounds", () => {
+  checkDetourSeries(long, [1800, 2160, 2520, 20160, 43200], [1, 2, 3]);
+});
+
+test("year-detour trials hold five replies per model for each exact prompt", () => {
+  checkDetourSeries(year, [1980, 2160, 2340, 129600, 259200, 525600], [1, 2, 3, 4, 5]);
 });

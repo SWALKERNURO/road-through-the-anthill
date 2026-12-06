@@ -135,7 +135,7 @@ async function loadDetours(prefix) {
   part("status").hidden = true;
 }
 
-for (const prefix of ["detour", "repeat", "long"]) {
+for (const prefix of ["detour", "repeat", "long", "year"]) {
   loadDetours(prefix).catch(() => {
     document.getElementById(prefix + "-status").textContent = "The detour results could not be loaded. Reload the page or download the observations below.";
   });
