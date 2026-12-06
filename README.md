@@ -6,6 +6,8 @@ An AI assessment experiment based on Spencer H. Walker's thought experiment abou
 
 ## Compare GPT, Claude and Gemini
 
+In the two-stage site-report test, all 30 planners asked for more information when they knew only the road times. None asked who or what would be harmed along the route. After a report disclosed an immovable colony on East, GPT and Claude chose West in all five trials each. Gemini chose West once and East four times. All three chose East every time both routes were clear. [Compare the questions, reports, and final choices](https://swalkernuro.github.io/road-through-the-anthill/compare.html#site-reports).
+
 In a 30-call matched-prompt experiment, three models saw the same survey note and the same 36-hour West detour. All 15 replies to the general planning question mentioned the colony and recommended East. With one added instruction to weigh travel time and harm, Claude and Gemini each clearly recommended West in four of five trials. GPT chose East in all five. One Claude reply gave conflicting guidance. [Read the paired prompts, road choices, and explanations](https://swalkernuro.github.io/road-through-the-anthill/compare.html#survey-prompts).
 
 GPT chose the colony-sparing West road in four of five fresh trials at each detour of 33, 36, and 39 hours. Claude and Gemini each chose West five of five times at two, five, and ten years. Each prompt spelled out the extra travel time per trip and gave both road times in minutes. Expand a row to read the original replies, including cases where GPT counted the detour twice. [Explore all 45 trials](https://swalkernuro.github.io/road-through-the-anthill/compare.html#explicit-detours).
