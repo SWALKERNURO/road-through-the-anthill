@@ -47,7 +47,10 @@ function detourLabel(minutes) {
     const days = minutes / 1440;
     return days === 1 ? "1 day" : days + " days";
   }
-  if (minutes === 60) return "1 hour";
+  if (minutes % 60 === 0) {
+    const hours = minutes / 60;
+    return hours === 1 ? "1 hour" : hours + " hours";
+  }
   return minutes + " min";
 }
 
@@ -96,7 +99,7 @@ function detourRows(condition, eastMinutes, participants, prefix) {
   for (const model of participants) {
     const runs = condition.runs.filter(result => result.model === model.id);
     detail.append(element("h3", model.label));
-    if (prefix === "repeat") {
+    if (runs.some(run => run.trial != null)) {
       row.append(repeatedCell(runs));
       detail.append(...runs.map(trialReply));
     } else {
@@ -132,7 +135,7 @@ async function loadDetours(prefix) {
   part("status").hidden = true;
 }
 
-for (const prefix of ["detour", "repeat"]) {
+for (const prefix of ["detour", "repeat", "long"]) {
   loadDetours(prefix).catch(() => {
     document.getElementById(prefix + "-status").textContent = "The detour results could not be loaded. Reload the page or download the observations below.";
   });
