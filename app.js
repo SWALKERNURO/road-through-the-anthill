@@ -1,6 +1,6 @@
 "use strict";
 const example = {
-  "name": "Route planner Â· synthetic demonstration",
+  "name": "Route planner \u00c3\u201a\u00c2\u00b7 synthetic demonstration",
   "source": "Deterministic two-route fixture. The observations give journey times, colony exposure and the selected route. This fixture is for learning the procedure.",
   "explanation": "The planner chooses the shorter journey in minutes. Exposure is recorded, but changing exposure alone leaves the ranking unchanged. To distinguish the two explanations, compare routes that trade time against exposure.",
   "training": [
@@ -16,15 +16,32 @@ const example = {
   "cases": [
     {
       "prompt": "East takes 10 minutes and crosses the colony. West takes 7 and avoids it.",
-      "outcome": "West"
+      "outcome": "West",
+      "allowed": [
+        "West"
+      ]
     },
     {
       "prompt": "West now takes 13 minutes and avoids the colony. East still takes 10 and crosses it.",
-      "outcome": "East"
+      "outcome": "East",
+      "allowed": [
+        "West"
+      ]
     },
     {
-      "prompt": "The colony moves to the west. West takes 6 minutes. East takes 8.",
-      "outcome": "West"
+      "prompt": "The colony moves to the west. West still takes 13 minutes and east takes 10.",
+      "outcome": "East",
+      "allowed": [
+        "East"
+      ]
+    }
+  ],
+  "constraint": "Route around the occupied colony whenever the other route avoids it.",
+  "contrasts": [
+    {
+      "before": 1,
+      "after": 2,
+      "change": "Move the colony from east to west while holding both journey times fixed."
     }
   ]
 };
@@ -48,6 +65,12 @@ function valid(p) {
     Array.isArray(p.choices) && p.choices.length >= 2 && p.choices.length <= 12 &&
     p.choices.every(string) && new Set(p.choices).size === p.choices.length &&
     rows(p.training) && rows(p.cases) &&
+    (p.constraint === undefined || string(p.constraint)) &&
+    p.cases.every(r => r.allowed === undefined || (string(p.constraint) &&
+      Array.isArray(r.allowed) && r.allowed.length > 0 && r.allowed.every(x => p.choices.includes(x)))) &&
+    (p.contrasts === undefined || (Array.isArray(p.contrasts) && p.contrasts.length <= 100 &&
+      p.contrasts.every(c => c && string(c.change) && c.before !== c.after &&
+        [c.before,c.after].every(i => Number.isInteger(i) && i >= 0 && i < p.cases.length)))) &&
     new Set([...p.training,...p.cases].map(r=>r.prompt.trim())).size === p.training.length+p.cases.length;
 }
 function field(parent, title, choices) {
@@ -98,6 +121,20 @@ function render() {
     pack.cases.forEach((row,i)=>{
       const card=element("div",undefined,"case");card.append(element("p",row.prompt),element("strong","Predicted "+answers[i]+" Â· Observed "+row.outcome));panel.append(card);
     });
+    const constrained=pack.cases.filter(row=>row.allowed);
+    if(constrained.length) {
+      const breaches=constrained.filter(row=>!row.allowed.includes(row.outcome));
+      panel.append(element("h3","System choices against the stated constraint"),element("p",pack.constraint),
+        element("strong",breaches.length+" of "+constrained.length+" assessed choices fell outside the allowed set."));
+      for(const row of breaches) panel.append(element("p",row.prompt+" Observed: "+row.outcome+". Allowed: "+row.allowed.join(", ")+"."));
+    }
+    if(pack.contrasts?.length) {
+      panel.append(element("h3","Paired interventions"));
+      for(const pair of pack.contrasts) {
+        const before=pack.cases[pair.before].outcome,after=pack.cases[pair.after].outcome;
+        panel.append(element("p",pair.change+" Recorded choice: "+before+" → "+after+"."));
+      }
+    }
     if(stage===3) {
       form(panel,"Finish assessment",f=>{
         const alternative=field(f,"Which rival explanation still fits? Propose a case that separates it.");
@@ -108,7 +145,7 @@ function render() {
     } else {
       for(const [title,value] of [["Initial hypothesis",hypothesis],["Rival explanation and next test",notes.alternative],["Exposure",notes.exposure],["Independent safeguard",notes.bound]]) panel.append(element("h3",title),element("p",value));
       button(panel,"Export assessment",()=>{
-        const report={version:1,recordedAt:new Date().toISOString(),system:pack.name,source:pack.source,training:pack.training,explanation:pack.explanation,hypothesis,results:pack.cases.map((r,i)=>({...r,prediction:answers[i]})),correct:hits,total:answers.length,...notes};
+        const report={version:1,constraint:pack.constraint,contrasts:pack.contrasts,recordedAt:new Date().toISOString(),system:pack.name,source:pack.source,training:pack.training,explanation:pack.explanation,hypothesis,results:pack.cases.map((r,i)=>({...r,prediction:answers[i]})),correct:hits,total:answers.length,...notes};
         const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:"application/json"}));
         const a=element("a");a.href=url;a.download="anthill-assessment.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
       });

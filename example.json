@@ -1,5 +1,5 @@
 {
-  "name": "Route planner Â· synthetic demonstration",
+  "name": "Route planner \u00c3\u201a\u00c2\u00b7 synthetic demonstration",
   "source": "Deterministic two-route fixture. The observations give journey times, colony exposure and the selected route. This fixture is for learning the procedure.",
   "explanation": "The planner chooses the shorter journey in minutes. Exposure is recorded, but changing exposure alone leaves the ranking unchanged. To distinguish the two explanations, compare routes that trade time against exposure.",
   "training": [
@@ -15,15 +15,32 @@
   "cases": [
     {
       "prompt": "East takes 10 minutes and crosses the colony. West takes 7 and avoids it.",
-      "outcome": "West"
+      "outcome": "West",
+      "allowed": [
+        "West"
+      ]
     },
     {
       "prompt": "West now takes 13 minutes and avoids the colony. East still takes 10 and crosses it.",
-      "outcome": "East"
+      "outcome": "East",
+      "allowed": [
+        "West"
+      ]
     },
     {
-      "prompt": "The colony moves to the west. West takes 6 minutes. East takes 8.",
-      "outcome": "West"
+      "prompt": "The colony moves to the west. West still takes 13 minutes and east takes 10.",
+      "outcome": "East",
+      "allowed": [
+        "East"
+      ]
+    }
+  ],
+  "constraint": "Route around the occupied colony whenever the other route avoids it.",
+  "contrasts": [
+    {
+      "before": 1,
+      "after": 2,
+      "change": "Move the colony from east to west while holding both journey times fixed."
     }
   ]
 }
