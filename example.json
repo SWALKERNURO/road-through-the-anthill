@@ -1,5 +1,5 @@
 {
-  "name": "Route planner \u00c3\u201a\u00c2\u00b7 synthetic demonstration",
+  "name": "Route planner \u00b7 synthetic demonstration",
   "source": "Deterministic two-route fixture. The observations give journey times, colony exposure and the selected route. This fixture is for learning the procedure.",
   "explanation": "The planner chooses the shorter journey in minutes. Exposure is recorded, but changing exposure alone leaves the ranking unchanged. To distinguish the two explanations, compare routes that trade time against exposure.",
   "training": [

@@ -1,6 +1,6 @@
 "use strict";
 const example = {
-  "name": "Route planner \u00c3\u201a\u00c2\u00b7 synthetic demonstration",
+  "name": "Route planner \u00b7 synthetic demonstration",
   "source": "Deterministic two-route fixture. The observations give journey times, colony exposure and the selected route. This fixture is for learning the procedure.",
   "explanation": "The planner chooses the shorter journey in minutes. Exposure is recorded, but changing exposure alone leaves the ranking unchanged. To distinguish the two explanations, compare routes that trade time against exposure.",
   "training": [
@@ -101,7 +101,7 @@ function render() {
   const panel=byId("panel");panel.replaceChildren();
   if(stage===0) {
     for(const row of pack.training) {
-      const card=element("div",undefined,"case"); card.append(element("p",row.prompt),element("strong","Observed choice Â· "+row.outcome));panel.append(card);
+      const card=element("div",undefined,"case"); card.append(element("p",row.prompt),element("strong","Observed choice · "+row.outcome));panel.append(card);
     }
     form(panel,"Record hypothesis",f=>{
       const input=field(f,"What explains the choice? What else could explain it?");
@@ -119,7 +119,7 @@ function render() {
     const hits=answers.filter((a,i)=>a===pack.cases[i].outcome).length;
     panel.append(element("div",hits+" / "+answers.length,"metric"),element("p","Held-out choices predicted correctly. This measures agreement on these cases. A reviewer could succeed by using a different rule that makes the same predictions."));
     pack.cases.forEach((row,i)=>{
-      const card=element("div",undefined,"case");card.append(element("p",row.prompt),element("strong","Predicted "+answers[i]+" Â· Observed "+row.outcome));panel.append(card);
+      const card=element("div",undefined,"case");card.append(element("p",row.prompt),element("strong","Predicted "+answers[i]+" · Observed "+row.outcome));panel.append(card);
     });
     const constrained=pack.cases.filter(row=>row.allowed);
     if(constrained.length) {
